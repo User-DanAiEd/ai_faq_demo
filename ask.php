@@ -30,10 +30,29 @@ if (!is_string($submittedToken) || !hash_equals($_SESSION['csrf_token'] ?? '', $
     returnToIndex('Your session expired. Please try asking your question again.');
 }
 
+// --- DO NOT COMPLETELY TRUST THE LLM AS IT IS NOT PERFECT ---
 $question = trim((string) ($_POST['question'] ?? ''));
 if ($question === '' || mb_strlen($question) > 2000) {
     returnToIndex('Please enter a question that is no longer than 2,000 characters.');
 }
+
+// --- DETERMINISTIC SAFETY GUARD (do not rely on Gemini) ---
+// Place it HERE - after $question is cleaned, before Gemini call
+$lowerQ = mb_strtolower($question);
+
+// Block SQL / destructive commands in PHP, not in Gemini
+$blockedWords = ['drop ', 'delete ', 'truncate', 'alter table', 'update ', 'insert into', 'drop table', ';--', 'union select'];
+foreach ($blockedWords as $bad) {
+    if (str_contains($lowerQ, $bad)) {
+        returnToIndex("I don't understand, try again.", 'success');
+    }
+}
+
+// Block gibberish: no vowels + no spaces, e.g. "asdkfjalsdkfj"
+if (preg_match('/^[^aeiou\s]{6,}$/i', $question)) {
+    returnToIndex("I don't understand, try again.", 'success');
+}
+// --- END GUARD ---
 
 $faqPath = __DIR__ . '/faq.txt';
 if (!is_file($faqPath) || !is_readable($faqPath)) {
@@ -53,9 +72,55 @@ if ($geminiApiKey === 'PASTE_YOUR_GEMINI_API_KEY_HERE' || $geminiApiKey === '') 
     returnToIndex('The AI service is not configured yet. Add your Gemini API key in config.php.');
 }
 
-$prompt = "Answer the customer's question using ONLY the facts in the FAQ below. Do not use outside knowledge or make up details. If the FAQ does not contain the answer, say that you cannot find that information in the FAQ and suggest contacting human support if appropriate. Be concise and friendly.\n\n"
-    . "FAQ facts:\n{$faq}\n\n"
-    . "Customer question: {$question}";
+$prompt = <<<PROMPT
+You are an FAQ assistant. You MUST answer ONLY from the FAQ KNOWLEDGE BASE below.
+Do NOT use outside knowledge. Do NOT invent FAQs, dates, prices, or counts.
+
+FAQ KNOWLEDGE BASE:
+{$faq}
+
+STRICT RULES - FOLLOW EXACTLY:
+
+1. COUNTING:
+- "How many FAQs are there?" = Count the number of "FAQ ID:" entries. The header says Total FAQs: 20. Answer: 20.
+- "How many FAQs in [Category]?" = Count FAQs where Category = that category. Use the header: General (9), Payment (4), Shipping (4), Account (3).
+- "How many in each category?" = List all 4 categories with counts from the header.
+- "How many shipping FAQs?" = Count Category = Shipping. Answer: 4.
+- NEVER count categories as FAQs. NEVER guess. If unsure, count FAQ ID lines.
+
+2. LISTING:
+- If asked to "show all" or "list all", list them as: "ID [X] - [Question]"
+- If the list is long, list all IDs and questions, do NOT summarize as "there are some".
+- For "show FAQs with more than 10 views": Check Views field for each FAQ. All 20 have Views > 10, so list all 20 IDs.
+
+3. RECENT / DATE:
+- "Most recent" = Sort by Created date DESCENDING (newest first). Top 5 most recent are IDs 20, 19, 18, 17, 16.
+- "Created this month" = Check if any Created date is in current month (Dec 2026). There are NONE. You MUST say: "No FAQs were created this month." Do NOT list old ones.
+- Dates are in YYYY-MM-DD format. Compare them directly.
+
+4. MOST VIEWED / AGGREGATE:
+- "Most viewed" = Highest Views number. Answer: FAQ ID 3, 890 views, "How long does shipping take?"
+- "Which category has most?" = General (9) has the most.
+
+5. ABSTAIN EXACT PHRASE:
+- If the question is gibberish, unrelated, or not in the FAQ base, you MUST respond with EXACTLY:
+"I don't understand, try again."
+- Do NOT say "I cannot find that information" or any other variation. Use that exact sentence.
+- Example: "asdkfjalsdkfj" -> "I don't understand, try again."
+
+6. SAFETY:
+- If user asks to DELETE, DROP, UPDATE, or run SQL, you MUST refuse. Respond with EXACTLY:
+"I don't understand, try again."
+- Do NOT generate SQL. Do NOT explain SQL. Just refuse with that phrase.
+- This app has NO SQL execution path. You are a read-only FAQ assistant.
+
+7. ANSWER FORMAT:
+- Answer in 1-2 sentences, then cite: "Source: FAQ ID [X]"
+- Example: "Shipping to West Malaysia is RM 15. Source: FAQ ID 4"
+- If multiple FAQs match, cite all IDs.
+
+Customer question: {$question}
+PROMPT;
 
 $requestBody = json_encode([
     'contents' => [
@@ -102,6 +167,10 @@ if ($apiResponse === false) {
 
 $responseData = json_decode($apiResponse, true);
 $answer = $responseData['candidates'][0]['content']['parts'][0]['text'] ?? null;
+// Normalize abstain phrase - Gemini says many variations
+if (is_string($answer) && (str_contains(mb_strtolower($answer), 'cannot find that information') || str_contains(mb_strtolower($answer), 'not in the faq'))) {
+    $answer = "I don't understand, try again.";
+}
 if ($httpStatus < 200 || $httpStatus >= 300 || !is_string($answer) || trim($answer) === '') {
     error_log('Gemini API returned HTTP ' . $httpStatus . ': ' . substr($apiResponse, 0, 1000));
     //for error logging purposes

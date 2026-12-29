@@ -1,10 +1,148 @@
-1. Store Operating Hours: We are open from Monday to Saturday at 9:00 AM to 6:00 PM. However, we are closed on Sundays and public holidays.
-2. Our Location: Our physical pickup point is in Kota Kinabalu, Sabah, but we also ship items nationwide across Malaysia.
-3. Our Shipping Time: Delivery within Sabah and Sarawak takes approximately 1 to 3 working days. Delivery to Peninsular Malaysia takes 3 to 5 working days.
-4. Shipping Fees: Standard shipping is RM 8 for East Malaysia and RM 15 for West Malaysia. Orders over RM 100 are entitled to free shipping.
-5. Payment Methods: We accept FPX online banking, DuitNow QR, Visa/Mastercard, and GrabPay. We do not accept cash on delivery (COD).
-6. Return Policy: Unused items in original packaging can be returned within 7 days of delivery with a valid receipt.
-7. Non-Returnable Items: Digital gift cards, clearance sale items, and opened personal care products cannot be returned or refunded.
-8. Order Tracking: Once your order ships, we email you a tracking number within 24 hours.
-9. Warranty: All electronic items come with a 1-year local supplier warranty covering manufacturing defects.
-10. Human Support: If an order arrives damaged or you need urgent help, email support@example.com or WhatsApp +6012-3456789.
+# FAQ Q&A DATABASE
+# For the AI FAQ Gemini Assistant
+# Format: ID | Category | Created Date (YYYY-MM-DD) | Views | Question | Answer
+# Total FAQs: 20
+# Categories: General (9), Payment (4), Shipping (4), Account (3)
+# Date Range: 2025-01-05 to 2025-03-25
+# Most Viewed: FAQ ID 3 (890 views)
+# Free Shipping Threshold: RM 100
+
+FAQ ID: 1
+Category: General
+Created: 2025-01-05
+Views: 342
+Question: What are your store operating hours?
+Answer: We are open from Monday to Saturday at 9:00 AM to 6:00 PM. However, we are closed on Sundays and public holidays.
+
+FAQ ID: 2
+Category: General
+Created: 2025-01-08
+Views: 280
+Question: Where is your location?
+Answer: Our physical pickup point is in Kota Kinabalu, Sabah, but we also ship items nationwide across Malaysia.
+
+FAQ ID: 3
+Category: Shipping
+Created: 2025-01-12
+Views: 890
+Question: How long does shipping take?
+Answer: Delivery within Sabah and Sarawak takes approximately 1 to 3 working days. Delivery to Peninsular Malaysia takes 3 to 5 working days.
+
+FAQ ID: 4
+Category: Shipping
+Created: 2025-01-15
+Views: 512
+Question: How much is shipping?
+Answer: Standard shipping is RM 8 for East Malaysia and RM 15 for West Malaysia. Orders over RM 100 are entitled to free shipping.
+
+FAQ ID: 5
+Category: Payment
+Created: 2025-01-18
+Views: 620
+Question: What payment methods do you accept?
+Answer: We accept FPX online banking, DuitNow QR, Visa/Mastercard, and GrabPay. We do not accept cash on delivery (COD).
+
+FAQ ID: 6
+Category: General
+Created: 2025-01-22
+Views: 410
+Question: What is your return policy?
+Answer: Unused items in original packaging can be returned within 7 days of delivery with a valid receipt.
+
+FAQ ID: 7
+Category: General
+Created: 2025-01-25
+Views: 195
+Question: What items cannot be returned?
+Answer: Digital gift cards, clearance sale items, and opened personal care products cannot be returned or refunded.
+
+FAQ ID: 8
+Category: Shipping
+Created: 2025-02-02
+Views: 450
+Question: How do I track my order?
+Answer: Once your order ships, we email you a tracking number within 24 hours.
+
+FAQ ID: 9
+Category: General
+Created: 2025-02-10
+Views: 310
+Question: Do electronic items have warranty?
+Answer: All electronic items come with a 1-year local supplier warranty covering manufacturing defects.
+
+FAQ ID: 10
+Category: General
+Created: 2025-02-15
+Views: 275
+Question: How do I get human support for a damaged order?
+Answer: If an order arrives damaged or you need urgent help, email support@example.com or WhatsApp +6012-3456789.
+
+FAQ ID: 11
+Category: Payment
+Created: 2025-02-20
+Views: 540
+Question: How do I get a refund?
+Answer: To get a refund, go to Orders > Request Refund, select the order, and submit. Refunds are processed within 5-7 business days to your original payment method. Digital gift cards, clearance items, and opened personal care products are not eligible for refund.
+
+FAQ ID: 12
+Category: Account
+Created: 2025-02-25
+Views: 380
+Question: How do I reset my password / fix login issues?
+Answer: To fix login issues, click Forgot Password on the login page, enter your email, and follow the reset link. The link expires in 1 hour.
+
+FAQ ID: 13
+Category: Account
+Created: 2025-03-01
+Views: 150
+Question: How do I delete my account?
+Answer: To delete your account, go to Settings > Account > Delete Account. You will receive a confirmation email to complete deletion.
+
+FAQ ID: 14
+Category: General
+Created: 2025-03-05
+Views: 210
+Question: Do you offer discounts?
+Answer: Yes, we offer discounts for students and first-time users. Check the Promotions page for current offers.
+
+FAQ ID: 15
+Category: Payment
+Created: 2025-03-10
+Views: 95
+Question: Can I change my payment method?
+Answer: Yes, you can change your payment method in Settings > Payment before your order is shipped. After shipping, the payment method cannot be changed.
+
+FAQ ID: 16
+Category: General
+Created: 2025-03-12
+Views: 180
+Question: What is this service?
+Answer: This service is an FAQ assistant that answers common questions about payments, shipping, refunds, and accounts using verified FAQ data.
+
+FAQ ID: 17
+Category: Shipping
+Created: 2025-03-15
+Views: 120
+Question: Can I change my delivery address after ordering?
+Answer: You can change your delivery address in Orders > Edit Address before the order ships. After shipping, the address cannot be changed.
+
+FAQ ID: 18
+Category: Payment
+Created: 2025-03-18
+Views: 260
+Question: Do you accept cash on delivery (COD)?
+Answer: No, we do not accept cash on delivery (COD). We accept FPX, DuitNow QR, Visa/Mastercard, and GrabPay only.
+
+FAQ ID: 19
+Category: Account
+Created: 2025-03-22
+Views: 130
+Question: How do I create an account?
+Answer: To create an account, click Sign Up, enter your name, email, and password, and verify your email via the link we send you.
+
+FAQ ID: 20
+Category: General
+Created: 2025-03-25
+Views: 110
+Question: Are you open on Sundays or public holidays?
+Answer: No, we are closed on Sundays and public holidays. We are open Monday to Saturday from 9:00 AM to 6:00 PM.
